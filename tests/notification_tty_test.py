@@ -36,7 +36,7 @@ with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         start_new_session=detached,
     )
     try:
-        proc.communicate(b'{"session_id":"test-session","cwd":"/tmp/test"}', timeout=5)
+        proc.communicate(b'{"session_id":"test-session","cwd":"/tmp/test","background_terminals":[]}', timeout=5)
     except subprocess.TimeoutExpired:
         proc.kill()
         proc.wait(timeout=2)

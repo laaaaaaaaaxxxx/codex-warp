@@ -1,6 +1,7 @@
 #!/bin/bash
 # Warp notification utility using OSC escape sequences.
-# Usage: warp-notify.sh <title> <body>
+# Usage: warp-notify.sh <title> <body> [pid]
+# pid is where to start looking for the terminal; it defaults to the parent process.
 #
 # For structured Warp notifications, title should be "warp://cli-agent"
 # and body should be a JSON string matching the cli-agent notification schema.
@@ -45,7 +46,7 @@ write_named_terminal() {
 
 # Codex >= 0.155 detaches hooks with setsid and captures their stdout/stderr.
 # The Codex ancestor still owns the terminal; open its device explicitly.
-PID="$PPID"
+PID="${3:-$PPID}"
 for ((depth = 0; depth < 32; depth++)); do
     case "$PID" in
         ''|*[!0-9]*) break ;;
