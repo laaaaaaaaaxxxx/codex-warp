@@ -18,6 +18,10 @@ fi
 TITLE="${1:-Notification}"
 BODY="${2:-}"
 
+# Warp splits the sequence at every ";" and drops everything after the 16th field, which cuts off a
+# body that quotes a long command. JSON has ";" only inside strings, where \u003b means the same.
+BODY="${BODY//;/\\u003b}"
+
 write_notification() (
     [ -c "$1" ] || exit 1
     exec 3>"$1" || exit 1
