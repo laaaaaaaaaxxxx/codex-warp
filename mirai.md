@@ -12,7 +12,7 @@ oss:自构建
   - agent: 安装时
     -- 插件市场 `codex-warp` 为本地来源 → `codex plugin add` 把 `plugins/warp` 复制进插件缓存
     -- 非 Git 来源 → Warp 不判需要更新，也不重加官方市场
-  - agent: `custom` 上的补丁改动后
+  - agent: `main` 上的补丁改动后
     -- 重跑 `codex plugin add warp@codex-warp` → 缓存刷新
     -- 插件内容一变，全部 hook 转 `modified`，执行时显示 `Failed`
     -- `config/batchWrite` 写入 `hooks.state` → 新启动的会话恢复
@@ -25,7 +25,7 @@ oss:自构建
 
 oss:分支
 - What:
-  - 镜像分支为 `main`，补丁分支为 `custom`（默认），维护规则同 claude-code-warp 仓库的 `mirai.md`。
+  - `main` 是唯一的长期分支，承载全部自有补丁（默认），维护规则同 claude-code-warp 仓库的 `mirai.md`。
 - Rules:
   - agent: 同步基线为 `upstream/main`——上游无 tag、无 release
 
